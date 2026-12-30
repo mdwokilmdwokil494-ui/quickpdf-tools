@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="hi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <!-- SEO Meta Tags -->
+  <title>QuickPDF Tools - फ्री ऑनलाइन PDF टूल्स (Merge, Split, Compress, Convert)</title>
+  <meta name="description" content="बिना साइन-अप और पूरी सुरक्षा के अपने मोबाइल या कंप्यूटर पर PDF मर्ज करें, स्प्लिट करें, कंप्रेस करें, फोटो से PDF और PDF से इमेज बनाएं।" />
+  <meta name="keywords" content="PDF tools, merge PDF, split PDF, compress PDF, image to PDF, PDF to image, free PDF editor Hindi" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAADtklEQVR42sWXTWhcVRTHf+fe+yaTyUwmqajRVGnTmBZJiYjiKrhwI1TQTXBR6iKhi1ItCCUlCnYviO5EQ0cRuhBxq+Jel4I7SwouqiUatckkk8nkvXuPi5nJx3TmZcYOeODCe5zLvf/z8T/3HAFgTi1fiT89/9tpdYW3VfVlQjIOagHhwURBPMb9LiLfSbL54a3S8VvNO6X58dT86kVxQ++LiUbUV9GQ0E8R4xA7iIZ4XZPK4kppbJk5tQIwOf/nvMs9fMPv3END7EXEgOxZLl36QDVdq6pBTGRtdpRke23hdumRkpxa+GPS4H4WMVkNMYiY1kN96A6ANWDMEUDqIFANO4Fkxglm0URDubC74RFjWy+PHIxk5UjLRWBzW9lNIOMgdAIhYjTsepMp5jTeXHSg59RXtdVya6BcVV6cyvDxm8MEBdMBR1P340rC1U/KVKuBTEYIIQWEryroOSfKmIZE2iV70wPFoe6SYHoi4tqFIh/c3KBcCQx0BCGiIUGUMdNqeTsQzTxofreu0NCVK8qpccfSG0UKOUNtVzFpp4ukqjnIgm6WtbC1rUwcALFT01QWmX5yXamzoFxRTj7uuHahyOiwxfvOVHZ9KTKNw08eE8aH6/+7MTx73LG1Psh7X2zx0LCQ+AcEoJpCL2DAQrZxokYgBnKZumc6ievVUttlVQyN+AZN39cTgL/LgZW7Hmc7VzsFnIEzTzhyA0ej7RqAEVj6fIvlb6qMFNrHc6+AbStfLhWZm8123NczAFW4/EqO56ciBqJ0DwgwO53ZA9QfAMDMhGNmojfiGOljCErfV/n6hxr5bOfkEiD28O7rQzw3FR35kvZkzp01zy93EopDcuhgI/u1wAhUa7Be0T3P9QVAULh+Ps/18/m2Oh/q1quCs/uA+pYDAH+VA7+ueqw5bNnTTzoGM4eDHSf1l7SvNHznsy2Wv61SzNdDYC1slJWPLhW48lqOxNdrANJ9G9cTDd96NccLZw7QUMB7eOmZDNIoQNJjD90TDc+ecJw94Y58lPoOQBur2ZTcF56m5bo/RWgXDKgDUA1pXZE0lpUuRpQDetto8lK9ohqcCqvGuMc0xG23e4VarKlNaTtJfJ2OcdK+2xQTEUK8KpMLa5/aqHCxU1s+EAnHCnLQu13njACVmrJR0cPgNXiTKVofby53NZjEXvmvYo0cLkYtg0lfR7P0ka39aGaZU/vPzfxPo9OX7orNzhqXy0EQNEBfh9NITJQ3wHqo3btyu/Tojb3h9P8cz/8FzSXN6MJaho8AAAAASUVORK5CYII=" />
+  <link rel="icon" type="image/png" sizes="16x16" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAB/ElEQVR42o2TwWoUQRCGv6rpmd5k1SjCEpSAoEEEL0FJ8OJZEMVX0MSXEI8+REDxIHjONQfxCfSkFxEEkYBuAmKyy+7MTld5mN1sduPBvnTTUH/V91eVAKw+6T6VfOG5p+qyiqkKwonjDsnGL8lMsmLPR4MXX193Xsq1x93NLJ555akCq+iXUNUggI8FVODcoiAC7o5ogWQFqextyerm/i/RvIOVNhyp3l8vuLEScAcZ1/G777x5NwAgU3Azkyyq26gbQDpuFZmqDivn4Ubk3u3IDALQage2d47AIctU3SpAOwHsOJcI9AZOnaBOzsSM/Z5zdy2SB9jeOcIdGkjzMC20OaIQMgjZ9PvSeWF5CTZWIp++lOx+KFlqC8lEwrzbQaE/dD5/rynCLMfNK4E8TM0FmBNw8iAcHBpv3w9ptxpRpwF9ttxGhTHCPwREhGTQbglrVwOxkOM2ukPMZSb4dAVja5LB4cBZNKhqpzdw3KFO847NCUw6Maqdgz8GwK3VnEd3pm0d1bMigRMjIzTBC1FYv56jAssXlHLkpARFPpce99AQ2ji84bx4VnmwMTtM5M1VhImJDqgE8K5o0TErrVWo7n4s+XFgzSBJY6zItM5vPxMxuLlEhVH3v5ZpgudAO0KMBUhBqnpbcmqdMVVlHvYYOnlmSL7ndbPOfwEd1u13polDRgAAAABJRU5ErkJggg==" />
+  <link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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" />
+  <meta name="theme-color" content="#2563eb" />
+
+  <!-- Google AdSense Code Placeholder (जब AdSense अप्रूव हो जाए तो यहाँ अपना कोड पेस्ट करें) -->
+  <!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXX" crossorigin="anonymous"></script> -->
+
+  <!-- Client-side PDF Libraries via CDN -->
+  <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-hover: #f0f4ff;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --badge-bg: #dcfce7;
+      --badge-text: #166534;
+      --shadow: 0 4px 14px rgba(17, 24, 39, 0.06);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-hover: #273549;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #334155;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --badge-bg: #064e3b;
+      --badge-text: #a7f3d0;
+      --shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    /* Header */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .nav {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .theme-btn {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    /* Privacy Banner */
+    .privacy-badge {
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .hero h1 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+    .hero p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* AdSense Placeholder Box */
+    .ad-slot {
+      display: none; /* AdSense कोड लगाने के बाद यह लाइन हटाएं */
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      margin: 20px 0;
+      background: var(--surface);
+    }
+
+    /* Tool Cards Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .tool-card {
+      color: var(--text);
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform 0.15s, border-color 0.15s, background 0.15s;
+      text-align: left;
+    }
+    .tool-card:hover {
+      transform: translateY(-2px);
+      background: var(--surface-hover);
+    }
+    .tool-card.active {
+      border-color: var(--primary);
+      background: var(--surface-hover);
+    }
+    .tool-icon {
+      font-size: 1.8rem;
+      margin-bottom: 8px;
+      display: block;
+    }
+    .tool-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+    }
+    .tool-card p {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* Workspace Panel */
+    .workspace {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .workspace-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .workspace-header h2 {
+      font-size: 1.25rem;
+    }
+
+    /* Dropzone */
+    .dropzone {
+      display: block;
+      border: 2px dashed var(--primary);
+      border-radius: 14px;
+      padding: 28px 16px;
+      text-align: center;
+      cursor: pointer;
+      background: var(--bg);
+      transition: background 0.15s;
+    }
+    .dropzone:hover {
+      background: var(--surface-hover);
+    }
+    .dropzone input {
+      display: none;
+    }
+    .dropzone .big-icon {
+      font-size: 2.2rem;
+      margin-bottom: 8px;
+      display: block;
+    }
+    .dropzone strong {
+      display: block;
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+    .dropzone span {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* Selected File List */
+    .file-list {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .file-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      gap: 8px;
+    }
+    .file-name {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      flex: 1;
+      font-weight: 500;
+    }
+    .file-actions {
+      display: flex;
+      gap: 6px;
+    }
+    .mini-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 4px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.8rem;
+    }
+    .mini-btn.del {
+      color: var(--danger);
+    }
+
+    /* Options Box */
+    .options {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+    }
+    .field label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .field input,
+    .field select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    /* Primary Action Button */
+    .action-row {
+      margin-top: 20px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      flex: 1;
+      min-width: 180px;
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 14px 20px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    .btn-secondary {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 14px 18px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Progress & Messages */
+    .progress-wrap {
+      margin-top: 16px;
+      display: none;
+    }
+    .progress-bar {
+      width: 100%;
+      height: 10px;
+      background: var(--bg);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width 0.2s ease;
+    }
+    .status-text {
+      margin-top: 8px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .msg {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: none;
+    }
+    .msg.error {
+      display: block;
+      background: #fee2e2;
+      color: #991b1b;
+    }
+    .msg.success {
+      display: block;
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    /* Output Links */
+    .downloads {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .dl-btn {
+      display: inline-block;
+      text-align: center;
+      text-decoration: none;
+      background: var(--success);
+      color: #fff;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding: 20px 16px;
+      border-top: 1px solid var(--border);
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav">
+      <div class="brand">📄 QuickPDF Tools</div>
+      <button class="theme-btn" id="themeToggle" type="button">🌙 डार्क मोड</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="privacy-badge">
+      🔒 100% सुरक्षित: आपकी फाइलें आपके डिवाइस में ही प्रोसेस होती हैं और कहीं अपलोड नहीं होतीं।
+    </div>
+
+    <section class="hero">
+      <h1>फ्री ऑनलाइन PDF टूल्स</h1>
+      <p>बिना साइन-अप और सीधे अपने मोबाइल ब्राउज़र में PDF मर्ज, स्प्लिट, कंप्रेस और कन्वर्ट करें।</p>
+    </section>
+
+    <!-- AdSense Top Unit Placeholder -->
+    <div class="ad-slot">
+      <!-- AdSense Top Banner कोड यहाँ लगाएँ -->
+      विज्ञापन स्थान (AdSense Responsive Unit)
+    </div>
+
+    <!-- Tool Selection Grid -->
+    <section class="grid" id="toolGrid">
+      <button class="tool-card active" data-tool="merge" type="button">
+        <span class="tool-icon">🔗</span>
+        <h3>Merge PDF</h3>
+        <p>कई PDF फाइलों को क्रम में जोड़कर एक फाइल बनाएं।</p>
+      </button>
+
+      <button class="tool-card" data-tool="split" type="button">
+        <span class="tool-icon">✂️</span>
+        <h3>Split PDF</h3>
+        <p>किसी बड़ी PDF से चुने हुए पेज निकालकर नई PDF बनाएं।</p>
+      </button>
+
+      <button class="tool-card" data-tool="img2pdf" type="button">
+        <span class="tool-icon">🖼️</span>
+        <h3>Image to PDF</h3>
+        <p>JPG या PNG फोटो को आसानी से PDF में बदलें।</p>
+      </button>
+
+      <button class="tool-card" data-tool="pdf2img" type="button">
+        <span class="tool-icon">📸</span>
+        <h3>PDF to Image</h3>
+        <p>PDF के हर पेज को हाई-क्वालिटी JPG/PNG इमेज बनाएं।</p>
+      </button>
+
+      <button class="tool-card" data-tool="compress" type="button">
+        <span class="tool-icon">🗜️</span>
+        <h3>Compress PDF</h3>
+        <p>PDF की क्वालिटी बैलेंस रखते हुए फाइल साइज़ कम करें।</p>
+      </button>
+    </section>
+
+    <!-- Active Tool Workspace -->
+    <section class="workspace">
+      <div class="workspace-header">
+        <h2 id="wsTitle">🔗 Merge PDF (PDF जोड़ें)</h2>
+      </div>
+
+      <label class="dropzone" for="fileInput" id="dropzone">
+        <input type="file" id="fileInput" multiple accept="application/pdf" />
+        <span class="big-icon">📂</span>
+        <strong id="dropTitle">PDF फाइल चुनने के लिए यहाँ टैप करें</strong>
+        <span id="dropSub">एक से ज़्यादा PDF फाइलें सिलेक्ट कर सकते हैं</span>
+      </label>
+
+      <div class="file-list" id="fileList"></div>
+      <div class="options" id="optionsBox"></div>
+
+      <div class="action-row">
+        <button class="btn-primary" id="processBtn" type="button">प्रोसेस करें और डाउनलोड करें</button>
+        <button class="btn-secondary" id="clearBtn" type="button">क्लियर करें</button>
+      </div>
+
+      <div class="progress-wrap" id="progressWrap">
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="status-text" id="statusText">तैयार हो रहा है...</div>
+      </div>
+
+      <div class="msg" id="messageBox"></div>
+      <div class="downloads" id="downloads"></div>
+    </section>
+
+    <!-- AdSense Bottom Unit Placeholder -->
+    <div class="ad-slot">
+      <!-- AdSense Bottom Banner कोड यहाँ लगाएँ -->
+      विज्ञापन स्थान (AdSense Responsive Unit)
+    </div>
+  </main>
+
+  <footer>
+    © 2026 QuickPDF Tools • सभी प्रोसेसिंग आपके ब्राउज़र में लोकली होती है।
+  </footer>
+
+  <script>
+    // PDF.js Worker Setup
+    if (window.pdfjsLib) {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    }
+
+    const PDFDocument = window.PDFLib ? PDFLib.PDFDocument : null;
+
+    // UI Elements
+    const themeToggle = document.getElementById('themeToggle');
+    const toolCards = document.querySelectorAll('.tool-card');
+    const wsTitle = document.getElementById('wsTitle');
+    const fileInput = document.getElementById('fileInput');
+    const dropTitle = document.getElementById('dropTitle');
+    const dropSub = document.getElementById('dropSub');
+    const fileListEl = document.getElementById('fileList');
+    const optionsBox = document.getElementById('optionsBox');
+    const processBtn = document.getElementById('processBtn');
+    const clearBtn = document.getElementById('clearBtn');
+    const progressWrap = document.getElementById('progressWrap');
+    const progressFill = document.getElementById('progressFill');
+    const statusText = document.getElementById('statusText');
+    const messageBox = document.getElementById('messageBox');
+    const downloadsEl = document.getElementById('downloads');
+
+    // State
+    let currentTool = 'merge';
+    let selectedFiles = [];
+
+    // Theme Toggle
+    themeToggle.addEventListener('click', () => {
+      const html = document.documentElement;
+      const isDark = html.getAttribute('data-theme') === 'dark';
+      html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+      themeToggle.textContent = isDark ? '🌙 डार्क मोड' : '☀️ लाइट मोड';
+      try { localStorage.setItem('theme', isDark ? 'light' : 'dark'); } catch (e) {}
+    });
+    try {
+      if (localStorage.getItem('theme') === 'dark') themeToggle.click();
+    } catch (e) {}
+
+    // Helper: Format Bytes
+    function formatBytes(bytes) {
+      if (bytes === 0) return '0 B';
+      const k = 1024;
+      const sizes = ['B', 'KB', 'MB', 'GB'];
+      const i = Math.floor(Math.log(bytes) / Math.log(k));
+      return (bytes / Math.pow(k, i)).toFixed(2) + ' ' + sizes[i];
+    }
+
+    function setProgress(percent, text) {
+      progressWrap.style.display = 'block';
+      progressFill.style.width = `${percent}%`;
+      statusText.textContent = text;
+    }
+
+    function hideProgress() {
+      progressWrap.style.display = 'none';
+      progressFill.style.width = '0%';
+    }
+
+    function showMessage(text, type = 'error') {
+      messageBox.textContent = text;
+      messageBox.className = `msg ${type}`;
+    }
+
+    function clearMessages() {
+      messageBox.className = 'msg';
+      messageBox.textContent = '';
+      downloadsEl.querySelectorAll('a').forEach(a => URL.revokeObjectURL(a.href));
+      downloadsEl.innerHTML = '';
+    }
+
+    function addDownloadLink(blob, filename, label) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.className = 'dl-btn';
+      a.textContent = label || `⬇️ ${filename} डाउनलोड करें (${formatBytes(blob.size)})`;
+      downloadsEl.appendChild(a);
+    }
+
+    // Tool Configuration
+    function configureTool(tool) {
+      currentTool = tool;
+      selectedFiles = [];
+      fileInput.value = '';
+      renderFileList();
+      clearMessages();
+      hideProgress();
+
+      toolCards.forEach(c => c.classList.toggle('active', c.dataset.tool === tool));
+
+      if (tool === 'merge') {
+        wsTitle.textContent = '🔗 Merge PDF (PDF जोड़ें)';
+        fileInput.multiple = true;
+        fileInput.accept = 'application/pdf';
+        dropTitle.textContent = '2 या अधिक PDF फाइलें चुनें';
+        dropSub.textContent = 'आप ऊपर/नीचे बटन से उनका क्रम बदल सकते हैं';
+        optionsBox.innerHTML = '';
+      } else if (tool === 'split') {
+        wsTitle.textContent = '✂️ Split PDF (पेज अलग करें)';
+        fileInput.multiple = false;
+        fileInput.accept = 'application/pdf';
+        dropTitle.textContent = 'एक PDF फाइल चुनें';
+        dropSub.textContent = 'चुने हुए पेज (जैसे 1-3, 5) अलग PDF में बनेंगे';
+        optionsBox.innerHTML = `
+          <div class="field">
+            <label for="pageRange">पेज नंबर (उदाहरण: 1-3, 5)</label>
+            <input type="text" id="pageRange" placeholder="जैसे: 1-2, 4" />
+          </div>
+        `;
+      } else if (tool === 'img2pdf') {
+        wsTitle.textContent = '🖼️ Image to PDF (फोटो से PDF)';
+        fileInput.multiple = true;
+        fileInput.accept = 'image/jpeg,image/png';
+        dropTitle.textContent = 'JPG या PNG फोटो चुनें';
+        dropSub.textContent = 'एक से ज़्यादा फोटो एक ही PDF में जोड़ी जाएंगी';
+        optionsBox.innerHTML = `
+          <div class="field">
+            <label for="orientation">पेज लेआउट (Orientation)</label>
+            <select id="orientation">
+              <option value="portrait">Portrait (खड़ा पेज)</option>
+              <option value="landscape">Landscape (चौड़ा पेज)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="margin">मार्जिन (Margin)</label>
+            <select id="margin">
+              <option value="20">नॉर्मल (20px)</option>
+              <option value="0">कोई मार्जिन नहीं (0px)</option>
+              <option value="40">बड़ा मार्जिन (40px)</option>
+            </select>
+          </div>
+        `;
+      } else if (tool === 'pdf2img') {
+        wsTitle.textContent = '📸 PDF to Image (PDF से फोटो)';
+        fileInput.multiple = false;
+        fileInput.accept = 'application/pdf';
+        dropTitle.textContent = 'एक PDF फाइल चुनें';
+        dropSub.textContent = 'हर पेज अलग इमेज बनेगा और ZIP फाइल में मिलेगा';
+        optionsBox.innerHTML = `
+          <div class="field">
+            <label for="imgFormat">इमेज फॉर्मेट</label>
+            <select id="imgFormat">
+              <option value="image/jpeg">JPG (छोटा साइज़)</option>
+              <option value="image/png">PNG (हाई क्वालिटी)</option>
+            </select>
+          </div>
+        `;
+      } else if (tool === 'compress') {
+        wsTitle.textContent = '🗜️ Compress PDF (साइज़ कम करें)';
+        fileInput.multiple = false;
+        fileInput.accept = 'application/pdf';
+        dropTitle.textContent = 'एक PDF फाइल चुनें';
+        dropSub.textContent = 'ब्राउज़र में सुरक्षित कंप्रेशन (स्कैन PDF के लिए सबसे असरदार; नई PDF में टेक्स्ट कॉपी/सर्च नहीं होगा)';
+        optionsBox.innerHTML = `
+          <div class="field">
+            <label for="compressLevel">कंप्रेशन लेवल</label>
+            <select id="compressLevel">
+              <option value="medium">Medium (बैलेंस्ड क्वालिटी - सुझाया गया)</option>
+              <option value="low">Low (हाई क्वालिटी, थोड़ा कम साइज़)</option>
+              <option value="high">High (सबसे छोटा साइज़)</option>
+            </select>
+          </div>
+        `;
+      }
+    }
+
+    toolCards.forEach(card => {
+      card.addEventListener('click', () => configureTool(card.dataset.tool));
+    });
+
+    // File Selection
+    fileInput.addEventListener('change', (e) => {
+      clearMessages();
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+
+      // Validation
+      if (currentTool === 'img2pdf') {
+        const valid = files.filter(f => f.type === 'image/jpeg' || f.type === 'image/png');
+        if (valid.length !== files.length) {
+          showMessage('कृपया केवल JPG या PNG इमेज ही चुनें।', 'error');
+        }
+        selectedFiles = [...selectedFiles, ...valid];
+      } else {
+        const valid = files.filter(f => f.type === 'application/pdf' || f.name.toLowerCase().endsWith('.pdf'));
+        if (valid.length !== files.length) {
+          showMessage('कृपया केवल सही PDF फाइल ही चुनें।', 'error');
+        }
+        selectedFiles = fileInput.multiple ? [...selectedFiles, ...valid] : valid.slice(0, 1);
+      }
+
+      renderFileList();
+      fileInput.value = '';
+    });
+
+    function renderFileList() {
+      fileListEl.innerHTML = '';
+      selectedFiles.forEach((file, idx) => {
+        const div = document.createElement('div');
+        div.className = 'file-item';
+        div.innerHTML = `
+          <div class="file-name"></div>
+          <div class="file-actions">
+            ${fileInput.multiple && idx > 0 ? `<button class="mini-btn" onclick="moveFile(${idx}, -1)" title="ऊपर ले जाएं">⬆️</button>` : ''}
+            ${fileInput.multiple && idx < selectedFiles.length - 1 ? `<button class="mini-btn" onclick="moveFile(${idx}, 1)" title="नीचे ले जाएं">⬇️</button>` : ''}
+            <button class="mini-btn del" onclick="removeFile(${idx})" title="हटाएं">✕</button>
+          </div>
+        `;
+        div.querySelector('.file-name').textContent = `${idx + 1}. ${file.name} (${formatBytes(file.size)})`;
+        fileListEl.appendChild(div);
+      });
+    }
+
+    window.moveFile = (idx, dir) => {
+      const target = idx + dir;
+      if (target < 0 || target >= selectedFiles.length) return;
+      [selectedFiles[idx], selectedFiles[target]] = [selectedFiles[target], selectedFiles[idx]];
+      renderFileList();
+      clearMessages();
+      hideProgress();
+    };
+
+    window.removeFile = (idx) => {
+      selectedFiles.splice(idx, 1);
+      renderFileList();
+      clearMessages();
+      hideProgress();
+    };
+
+    clearBtn.addEventListener('click', () => {
+      selectedFiles = [];
+      renderFileList();
+      clearMessages();
+      hideProgress();
+    });
+
+    // Helper: Parse Page Range "1-3, 5"
+    function parsePageRange(str, maxPages) {
+      const pages = new Set();
+      const parts = str.split(',').map(p => p.trim()).filter(Boolean);
+      for (const part of parts) {
+        const m = part.match(/^(\d+)(?:\s*[-–]\s*(\d+))?$/);
+        const first = m ? Number(m[1]) : 0;
+        const last = m ? Number(m[2] || m[1]) : 0;
+        if (!m || first < 1 || last > maxPages || first > last) {
+          throw new Error(`अमान्य पेज नंबर: "${part}"। कुल पेज: ${maxPages}`);
+        }
+        for (let i = first; i <= last; i++) pages.add(i - 1);
+      }
+      if (!pages.size) throw new Error('कम से कम एक पेज नंबर लिखें।');
+      return Array.from(pages).sort((a, b) => a - b);
+    }
+
+    // फोन की फोटो का घुमाव (EXIF) सही रखने के लिए पहले canvas पर बनाते हैं
+    async function embedPhoto(pdfDoc, file) {
+      if (file.type === 'image/png') return pdfDoc.embedPng(await file.arrayBuffer());
+      const url = URL.createObjectURL(file);
+      try {
+        const image = new Image();
+        image.src = url;
+        await image.decode();
+        const canvas = document.createElement('canvas');
+        canvas.width = image.naturalWidth;
+        canvas.height = image.naturalHeight;
+        canvas.getContext('2d').drawImage(image, 0, 0);
+        return await pdfDoc.embedJpg(canvas.toDataURL('image/jpeg', 0.92));
+      } finally {
+        URL.revokeObjectURL(url);
+      }
+    }
+
+    // Main Process Handler
+    processBtn.addEventListener('click', async () => {
+      clearMessages();
+      if (!selectedFiles.length) {
+        showMessage('कृपया पहले फाइल चुनें।', 'error');
+        return;
+      }
+
+      processBtn.disabled = true;
+
+      try {
+        if (!PDFDocument || !window.pdfjsLib || !window.JSZip) {
+          throw new Error('ज़रूरी लाइब्रेरी लोड नहीं हुई। इंटरनेट जाँचकर पेज रिफ्रेश करें।');
+        }
+        if (currentTool === 'merge') {
+          if (selectedFiles.length < 2) {
+            throw new Error('PDF मर्ज करने के लिए कम से कम 2 फाइलें चुनें।');
+          }
+          setProgress(10, 'PDF फाइलें जोड़ी जा रही हैं...');
+          const mergedPdf = await PDFDocument.create();
+          for (let i = 0; i < selectedFiles.length; i++) {
+            const bytes = await selectedFiles[i].arrayBuffer();
+            const pdf = await PDFDocument.load(bytes);
+            const copied = await mergedPdf.copyPages(pdf, pdf.getPageIndices());
+            copied.forEach(p => mergedPdf.addPage(p));
+            setProgress(10 + Math.round(((i + 1) / selectedFiles.length) * 80), `${i + 1}/${selectedFiles.length} फाइल प्रोसेस हुई...`);
+          }
+          const outBytes = await mergedPdf.save();
+          setProgress(100, 'पूर्ण!');
+          addDownloadLink(new Blob([outBytes], { type: 'application/pdf' }), 'merged.pdf');
+          showMessage('आपकी PDF सफलतापूर्वक मर्ज हो गई है!', 'success');
+        }
+
+        else if (currentTool === 'split') {
+          const rangeVal = document.getElementById('pageRange').value.trim();
+          if (!rangeVal) throw new Error('कृपया निकालने के लिए पेज नंबर लिखें (जैसे: 1-3, 5)।');
+          setProgress(20, 'PDF पढ़ी जा रही है...');
+          const bytes = await selectedFiles[0].arrayBuffer();
+          const srcPdf = await PDFDocument.load(bytes);
+          const indices = parsePageRange(rangeVal, srcPdf.getPageCount());
+          const newPdf = await PDFDocument.create();
+          const copied = await newPdf.copyPages(srcPdf, indices);
+          copied.forEach(p => newPdf.addPage(p));
+          setProgress(80, 'नई PDF बनाई जा रही है...');
+          const outBytes = await newPdf.save();
+          setProgress(100, 'पूर्ण!');
+          addDownloadLink(new Blob([outBytes], { type: 'application/pdf' }), 'split.pdf');
+          showMessage(`${indices.length} पेज सफलतापूर्वक अलग कर दिए गए हैं!`, 'success');
+        }
+
+        else if (currentTool === 'img2pdf') {
+          const orientation = document.getElementById('orientation').value;
+          const margin = parseInt(document.getElementById('margin').value, 10);
+          const pdfDoc = await PDFDocument.create();
+          const pageW = orientation === 'portrait' ? 595.28 : 841.89; // A4
+          const pageH = orientation === 'portrait' ? 841.89 : 595.28;
+
+          for (let i = 0; i < selectedFiles.length; i++) {
+            const file = selectedFiles[i];
+            const img = await embedPhoto(pdfDoc, file);
+            const page = pdfDoc.addPage([pageW, pageH]);
+            const maxW = pageW - margin * 2;
+            const maxH = pageH - margin * 2;
+            const scale = Math.min(maxW / img.width, maxH / img.height);
+            const drawW = img.width * scale;
+            const drawH = img.height * scale;
+            page.drawImage(img, {
+              x: (pageW - drawW) / 2,
+              y: (pageH - drawH) / 2,
+              width: drawW,
+              height: drawH
+            });
+            setProgress(Math.round(((i + 1) / selectedFiles.length) * 90), `${i + 1}/${selectedFiles.length} इमेज जोड़ी गई...`);
+          }
+          const outBytes = await pdfDoc.save();
+          setProgress(100, 'पूर्ण!');
+          addDownloadLink(new Blob([outBytes], { type: 'application/pdf' }), 'images-to-pdf.pdf');
+          showMessage('सभी इमेज PDF में बदल गई हैं!', 'success');
+        }
+
+        else if (currentTool === 'pdf2img') {
+          const format = document.getElementById('imgFormat').value;
+          const ext = format === 'image/png' ? 'png' : 'jpg';
+          const bytes = await selectedFiles[0].arrayBuffer();
+          const pdf = await pdfjsLib.getDocument({ data: bytes }).promise;
+          const zip = new JSZip();
+
+          for (let i = 1; i <= pdf.numPages; i++) {
+            setProgress(Math.round((i / pdf.numPages) * 90), `पेज ${i}/${pdf.numPages} इमेज में बदला जा रहा है...`);
+            const page = await pdf.getPage(i);
+            const viewport = page.getViewport({ scale: 1.8 });
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = viewport.width;
+            canvas.height = viewport.height;
+            await page.render({ canvasContext: ctx, viewport }).promise;
+            const dataUrl = canvas.toDataURL(format, 0.9);
+            const base64 = dataUrl.split(',')[1];
+            zip.file(`page-${i}.${ext}`, base64, { base64: true });
+          }
+
+          setProgress(95, 'ZIP फाइल तैयार की जा रही है...');
+          const zipBlob = await zip.generateAsync({ type: 'blob' });
+          setProgress(100, 'पूर्ण!');
+          addDownloadLink(zipBlob, 'pdf-images.zip');
+          showMessage(`${pdf.numPages} पेज सफलतापूर्वक इमेज में बदल गए हैं!`, 'success');
+        }
+
+        else if (currentTool === 'compress') {
+          const level = document.getElementById('compressLevel').value;
+          const settings = {
+            low: { scale: 1.4, quality: 0.78 },
+            medium: { scale: 1.15, quality: 0.58 },
+            high: { scale: 0.9, quality: 0.4 }
+          }[level];
+
+          const origBytes = await selectedFiles[0].arrayBuffer();
+          const srcPdf = await pdfjsLib.getDocument({ data: origBytes }).promise;
+          const newPdf = await PDFDocument.create();
+
+          for (let i = 1; i <= srcPdf.numPages; i++) {
+            setProgress(Math.round((i / srcPdf.numPages) * 90), `पेज ${i}/${srcPdf.numPages} कंप्रेस हो रहा है...`);
+            const page = await srcPdf.getPage(i);
+            const viewport = page.getViewport({ scale: settings.scale });
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = viewport.width;
+            canvas.height = viewport.height;
+            await page.render({ canvasContext: ctx, viewport }).promise;
+            const jpgUrl = canvas.toDataURL('image/jpeg', settings.quality);
+            const jpgBytes = await fetch(jpgUrl).then(r => r.arrayBuffer());
+            const embedded = await newPdf.embedJpg(jpgBytes);
+            const origVp = page.getViewport({ scale: 1.0 });
+            const newPage = newPdf.addPage([origVp.width, origVp.height]);
+            newPage.drawImage(embedded, { x: 0, y: 0, width: origVp.width, height: origVp.height });
+          }
+
+          const outBytes = await newPdf.save();
+          const outBlob = new Blob([outBytes], { type: 'application/pdf' });
+          setProgress(100, 'पूर्ण!');
+          if (outBlob.size >= selectedFiles[0].size) {
+            throw new Error('यह PDF पहले से ही छोटी है, इस लेवल पर साइज़ कम नहीं हुआ। "High" लेवल आज़माएं।');
+          }
+          addDownloadLink(outBlob, 'compressed.pdf');
+          showMessage(`कंप्रेशन पूरा! पुराना साइज़: ${formatBytes(selectedFiles[0].size)} → नया साइज़: ${formatBytes(outBlob.size)}`, 'success');
+        }
+      } catch (err) {
+        hideProgress();
+        const locked = /encrypted|password/i.test(`${err.name} ${err.message}`);
+        showMessage(locked
+          ? 'त्रुटि: यह PDF पासवर्ड से सुरक्षित है। पहले पासवर्ड हटाएं।'
+          : `त्रुटि: ${err.message || 'फाइल प्रोसेस नहीं हो सकी। कृपया दोबारा प्रयास करें।'}`, 'error');
+      } finally {
+        processBtn.disabled = false;
+      }
+    });
+
+    // Initialize default tool
+    configureTool('merge');
+  </script>
+</body>
+</html>

@@ -1,2 +1,3 @@
-# quickpdf-tools
-QuickPDF Tools - फ्री ऑनलाइन PDF टूल्स
+# QuickPDF Tools
+
+ब्राउज़र में चलने वाले फ्री PDF टूल्स।
